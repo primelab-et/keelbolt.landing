@@ -1,0 +1,10 @@
+.action {
+  display: inline-flex;
+  align-items: center;
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: var(--corner);
+  background: var(--btn);
+  color: var(--on-btn);
+  text-decoration: none;
+}
