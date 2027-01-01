@@ -1,0 +1,6 @@
+# Wait a week before accepting a new release, so a bad one is usually caught first.
+# For an urgent security fix, list the package under minimumReleaseAgeExclude.
+minimumReleaseAge: 10080
+savePrefix: ''
+strictDepBuilds: true
+blockExoticSubdeps: true
