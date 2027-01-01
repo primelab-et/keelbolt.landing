@@ -7,10 +7,16 @@ export default defineConfig({
   forbidOnly: !!process.env.CI,
   reporter: 'list',
   use: {
-    ...devices['Desktop Chrome'],
     baseURL: url,
-    // Lets a machine with its own Chrome skip the browser download.
-    launchOptions: { executablePath: process.env.CHROME_PATH },
   },
+  projects: [
+    {
+      name: 'chromium',
+      // CHROME_PATH lets a machine with its own Chrome skip the browser download.
+      use: { ...devices['Desktop Chrome'], launchOptions: { executablePath: process.env.CHROME_PATH } },
+    },
+    { name: 'firefox', use: { ...devices['Desktop Firefox'] } },
+    { name: 'webkit', use: { ...devices['Desktop Safari'] } },
+  ],
   webServer: { command: 'pnpm preview', url, reuseExistingServer: !process.env.CI },
 })

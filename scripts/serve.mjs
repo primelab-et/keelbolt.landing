@@ -32,7 +32,9 @@ createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
   const file = find(path)
   for (const rule of rules) {
-    if (path.startsWith(rule.prefix)) for (const [name, value] of rule.headers) response.setHeader(name, value)
+    if (!path.startsWith(rule.prefix)) continue
+    // Safari's engine would switch local files to https, which this server does not speak.
+    for (const [name, value] of rule.headers) response.setHeader(name, value.replace('; upgrade-insecure-requests', ''))
   }
   const body = file ?? join(root, '404.html')
   response.statusCode = file ? 200 : 404

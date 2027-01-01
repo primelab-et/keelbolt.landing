@@ -8,7 +8,7 @@ Before you push:
 pnpm typecheck
 pnpm lint
 pnpm build
-pnpm exec playwright install chromium
+pnpm exec playwright install
 pnpm test
 ```
 
