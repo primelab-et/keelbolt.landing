@@ -119,7 +119,7 @@ export function DashboardPreview() {
           <h4 className={styles.label}>Removed before saving</h4>
           <ul className={styles.removed}>
             <li>
-              card_number <span className={styles.cardBar} role="img" aria-label="removed" />
+              access_token <span className={styles.cardBar} role="img" aria-label="removed" />
             </li>
             <li>
               phone <span className={styles.phoneBar} role="img" aria-label="removed" />

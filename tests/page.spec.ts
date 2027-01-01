@@ -80,13 +80,13 @@ for (const width of [320, 390, 720, 768, 1024, 1440]) {
 test('choosing an issue changes the side panel', async ({ page }) => {
   await page.goto('/')
   const panel = page.getByRole('region', { name: 'Selected issue' })
-  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('PaymentTimeout')
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('RequestTimeout')
 
-  const issue = page.getByRole('button', { name: /CurrencyMismatch/ })
+  const issue = page.getByRole('button', { name: /DateFormatMismatch/ })
   await issue.focus()
   await page.keyboard.press('Enter')
   await expect(issue).toHaveAttribute('aria-pressed', 'true')
-  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('CurrencyMismatch')
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('DateFormatMismatch')
   await expect(panel).toContainText('Fixed, quiet since 09:00')
 })
 
@@ -112,7 +112,7 @@ test('pointing at links, buttons and issues shows it', async ({ page }) => {
     await expect(link).toHaveCSS('text-decoration-thickness', '2px')
   }
 
-  const issue = page.getByRole('button', { name: /CurrencyMismatch/ })
+  const issue = page.getByRole('button', { name: /DateFormatMismatch/ })
   await issue.hover()
   await expect(page.getByRole('row').filter({ has: issue })).toHaveCSS('background-color', 'rgb(228, 236, 237)')
 })

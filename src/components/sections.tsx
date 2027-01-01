@@ -45,7 +45,7 @@ export function Privacy() {
         </p>
       </div>
       <ul className={styles.fields}>
-        <li>error: PaymentTimeout</li>
+        <li>error: RequestTimeout</li>
         <li>release: 2.4.0</li>
         <li className={styles.gone}>
           card_number <span className={styles.long} role="img" aria-label="removed" />
