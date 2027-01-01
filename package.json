@@ -10,9 +10,9 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build && node scripts/write-headers.mjs",
-    "typecheck": "next typegen && tsc --noEmit",
-    "lint": "eslint . --max-warnings 0",
     "preview": "node scripts/serve.mjs",
+    "typecheck": "next typegen && tsc --noEmit",
+    "lint": "eslint . --max-warnings 0 && node scripts/check-colors.mjs",
     "test": "playwright test"
   },
   "dependencies": {
