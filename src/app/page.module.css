@@ -23,3 +23,14 @@
   font-size: clamp(17px, 1.4vw, 20px);
   text-wrap: pretty;
 }
+
+.title {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
