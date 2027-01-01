@@ -1,0 +1,15 @@
+/* Starts 10 px above its box, so the surface line sits on the lower edge of the header. */
+.scene {
+  position: absolute;
+  top: -10px;
+  left: 0;
+  width: 100%;
+  height: 1174px;
+  pointer-events: none;
+}
+
+@media (max-width: 720px) {
+  .hull {
+    transform: translateX(112px);
+  }
+}
