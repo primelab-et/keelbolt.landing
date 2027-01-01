@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright'
 import { expect, test } from '@playwright/test'
+import { everything, issues, sum } from '../src/components/preview-data'
 
 for (const colorScheme of ['light', 'dark'] as const) {
   for (const path of ['/', '/missing']) {
@@ -58,16 +59,44 @@ test('follows the device theme, then remembers the choice', async ({ page }) => 
 
 test('works with a keyboard', async ({ page }) => {
   await page.goto('/')
-  await page.keyboard.press('Tab')
   const button = page.getByRole('button', { name: 'Dark theme' })
+  for (let i = 0; i < 4; i++) await page.keyboard.press('Tab')
   await expect(button).toBeFocused()
   await expect(button).toHaveCSS('outline-style', 'solid')
   await page.keyboard.press('Enter')
   await expect(page.getByRole('button', { name: 'Light theme' })).toBeFocused()
 })
 
-test('fits a phone without sideways scrolling', async ({ page }) => {
-  await page.setViewportSize({ width: 360, height: 740 })
+for (const width of [320, 390, 720, 768, 1024, 1440]) {
+  test(`fits ${width} px without sideways scrolling`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 800 })
+    await page.goto('/')
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
+  })
+}
+
+test('choosing an issue changes the side panel', async ({ page }) => {
   await page.goto('/')
-  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  const panel = page.getByRole('region', { name: 'Selected issue' })
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('PaymentTimeout')
+
+  const issue = page.getByRole('button', { name: /CurrencyMismatch/ })
+  await issue.focus()
+  await page.keyboard.press('Enter')
+  await expect(issue).toHaveAttribute('aria-pressed', 'true')
+  await expect(panel.getByRole('heading', { level: 3 })).toHaveText('CurrencyMismatch')
+  await expect(panel).toContainText('Fixed, quiet since 09:00')
+})
+
+test('the preview numbers agree with each other', () => {
+  expect(sum(everything)).toBe(792)
+  expect(sum(issues.flatMap((issue) => issue.values)) + 153).toBe(792)
+  expect(sum(issues[0].values)).toBe(281)
+})
+
+test('every link within the page leads somewhere', async ({ page }) => {
+  await page.goto('/')
+  for (const link of await page.locator('a[href^="#"]').all()) {
+    await expect(page.locator((await link.getAttribute('href'))!)).toHaveCount(1)
+  }
 })
