@@ -9,6 +9,9 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: 'Keelbolt: open-source error tracking on your own server',
   description: site.description,
+  alternates: { canonical: '/' },
+  openGraph: { type: 'website', siteName: site.name, url: '/' },
+  twitter: { card: 'summary_large_image' },
   // Keeps previews out of search results. Remove at launch.
   robots: { index: false, follow: false },
 }
