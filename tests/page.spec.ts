@@ -26,8 +26,10 @@ test('loads only its own files, sets no cookies and breaks no security rule', as
   const response = await page.goto('/')
   await page.waitForLoadState('networkidle')
 
-  expect(response?.headers()['content-security-policy']).toContain("default-src 'none'")
-  expect(response?.headers()['content-security-policy']).not.toContain('unsafe')
+  expect(response?.headers()['content-security-policy']).toContain("frame-ancestors 'none'")
+  const policy = await page.locator('meta[http-equiv="Content-Security-Policy"]').getAttribute('content')
+  expect(policy).toContain("default-src 'none'")
+  expect(policy).not.toContain('unsafe')
   expect(outside).toEqual([])
   expect(errors).toEqual([])
   expect(await page.context().cookies()).toEqual([])

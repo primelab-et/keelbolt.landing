@@ -1,4 +1,4 @@
-// Serves out/ with the headers from out/_headers, so local tests meet the same rules as the live site.
+// Serves out/ with the headers from vercel.json, so local tests meet the same rules as the live site.
 import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { extname, join, normalize, sep } from 'node:path'
@@ -16,11 +16,8 @@ const types = {
   '.txt': 'text/plain',
 }
 
-const rules = []
-for (const line of readFileSync(join(root, '_headers'), 'utf8').split('\n')) {
-  if (line.startsWith('/')) rules.push({ prefix: line.replace(/\*$/, ''), headers: [] })
-  else if (line.trim()) rules.at(-1).headers.push(line.trim().split(/:\s(.*)/).slice(0, 2))
-}
+const config = JSON.parse(readFileSync(join(root, '..', 'vercel.json'), 'utf8'))
+const rules = config.headers.map(({ source, headers }) => ({ pattern: new RegExp(`^${source}$`), headers }))
 
 function find(path) {
   const file = normalize(join(root, path))
@@ -32,9 +29,9 @@ createServer((request, response) => {
   const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
   const file = find(path)
   for (const rule of rules) {
-    if (!path.startsWith(rule.prefix)) continue
+    if (!rule.pattern.test(path)) continue
     // Safari's engine would switch local files to https, which this server does not speak.
-    for (const [name, value] of rule.headers) response.setHeader(name, value.replace('; upgrade-insecure-requests', ''))
+    for (const { key, value } of rule.headers) response.setHeader(key, value.replace('; upgrade-insecure-requests', ''))
   }
   const body = file ?? join(root, '404.html')
   response.statusCode = file ? 200 : 404
