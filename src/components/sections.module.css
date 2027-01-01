@@ -1,0 +1,110 @@
+.pair,
+.install {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 48px 88px;
+}
+
+.pair {
+  align-items: center;
+  padding-bottom: clamp(88px, 11vw, 168px);
+}
+
+.title {
+  margin-bottom: 20px;
+  font-size: clamp(52px, 6.4vw, 92px);
+  line-height: 0.9;
+}
+
+.text {
+  max-width: 42ch;
+  color: var(--muted);
+  text-wrap: pretty;
+}
+
+.errors {
+  display: block;
+  width: 100%;
+}
+
+.fields {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 14px / 1.9 var(--font-code);
+}
+
+.gone {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+
+.long,
+.medium,
+.short {
+  height: 0.6em;
+  background: var(--bar);
+}
+.long {
+  flex: 1;
+}
+.medium {
+  flex: 0 1 58%;
+}
+.short {
+  flex: 0 1 44%;
+}
+
+.statuses {
+  padding-bottom: clamp(88px, 11vw, 168px);
+}
+
+.marks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 36px 32px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.status {
+  margin: 16px 0;
+  font-size: 19px;
+  font-weight: 400;
+}
+
+.meaning {
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.install {
+  padding: clamp(64px, 8vw, 112px) 0;
+  border-top: 1px solid var(--line);
+}
+
+.install .title {
+  margin-bottom: 28px;
+}
+
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.step {
+  margin: 0 0 10px;
+  color: var(--muted);
+  font: inherit;
+}
+
+.code {
+  margin: 0;
+  font: 400 14px / 1.9 var(--font-code);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
