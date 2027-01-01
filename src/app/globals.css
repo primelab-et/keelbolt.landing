@@ -38,3 +38,11 @@ a {
   outline: 2px solid var(--ink);
   outline-offset: 2px;
 }
+
+/* Pointing at a link or button draws a line under its words. */
+@media (hover: hover) {
+  a:hover {
+    text-decoration: underline 2px;
+    text-underline-offset: 5px;
+  }
+}

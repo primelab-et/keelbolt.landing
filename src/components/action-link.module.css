@@ -8,3 +8,9 @@
   color: var(--on-btn);
   text-decoration: none;
 }
+
+@media (hover: hover) {
+  .action:hover {
+    text-decoration: underline 2px;
+  }
+}

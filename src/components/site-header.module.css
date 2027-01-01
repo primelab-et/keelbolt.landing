@@ -38,3 +38,9 @@
     column-gap: 14px;
   }
 }
+
+@media (hover: hover) {
+  .nav a:hover {
+    text-decoration: underline 2px;
+  }
+}

@@ -318,3 +318,10 @@
     align-self: center;
   }
 }
+
+/* The whole row lights up, but only while the pointer is on the part that can be pressed. */
+@media (hover: hover) {
+  .table tr:has(.pick:hover) {
+    background: var(--panel);
+  }
+}
