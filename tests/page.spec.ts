@@ -100,3 +100,26 @@ test('every link within the page leads somewhere', async ({ page }) => {
     await expect(page.locator((await link.getAttribute('href'))!)).toHaveCount(1)
   }
 })
+
+test('pointing at links, buttons and issues shows it', async ({ page }) => {
+  await page.goto('/')
+  for (const name of ['Docs', 'Install Keelbolt', 'See the dashboard']) {
+    const link = page.getByRole('link', { name }).first()
+    await link.hover()
+    await expect(link).toHaveCSS('text-decoration-line', 'underline')
+    await expect(link).toHaveCSS('text-decoration-thickness', '2px')
+  }
+
+  const issue = page.getByRole('button', { name: /CurrencyMismatch/ })
+  await issue.hover()
+  await expect(page.getByRole('row').filter({ has: issue })).toHaveCSS('background-color', 'rgb(228, 236, 237)')
+})
+
+test('shows an image when the link is shared', async ({ page, request }) => {
+  await page.goto('/')
+  const image = await page.locator('meta[property="og:image"]').getAttribute('content')
+  expect(image).toMatch(/^https:\/\/keelbolt\.et\//)
+  const response = await request.get(new URL(image!).pathname)
+  expect(response.headers()['content-type']).toBe('image/png')
+  await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute('content', /Stay upright/)
+})
