@@ -1,0 +1,15 @@
+.header {
+  min-height: 76px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 28px;
+  font-size: 15px;
+}
+
+.logo {
+  display: block;
+  height: 30px;
+  width: auto;
+}
