@@ -2,11 +2,13 @@
 
 This is the website for Keelbolt, an open-source error tracker you run on your own server.
 
-It's early. So far the page has its opening, its two themes and the ground rules underneath. The water scene, the dashboard preview and the rest are on the way, and Keelbolt itself isn't ready to install yet.
+The page is nearly done. Keelbolt itself isn't ready to install yet, so the install steps and GitHub links on it don't work until the main repo is out.
 
-![The page in the light theme](docs/light.png)
+![The top of the page in the light theme: the words Stay upright beside a boat's hull, seen from under the water](docs/light.png)
 
-![The page in the dark theme](docs/dark.png)
+![The dashboard preview in the dark theme, with errors tripling after a release](docs/dark.png)
+
+The errors, people and teams in the preview are made up. Click around in it.
 
 ## Run it
 
