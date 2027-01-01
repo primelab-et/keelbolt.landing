@@ -1,18 +1,31 @@
 .footer {
-  border-top: 1px solid var(--line);
-  padding: 14px 0 26px;
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 var(--margin) 26px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 0 32px;
-  color: var(--muted);
-  font-size: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
 }
 
 .link {
   display: inline-flex;
   align-items: center;
+  min-width: var(--touch);
   min-height: var(--touch);
   color: var(--ink);
 }

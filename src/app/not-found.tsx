@@ -5,16 +5,18 @@ import styles from './page.module.css'
 
 export default function NotFound() {
   return (
-    <div className={styles.page}>
+    <>
       <SiteHeader />
-      <main className={styles.opening}>
-        <h1 className={styles.title}>Page not found</h1>
-        <p className={styles.lead}>The address may be wrong, or the page has moved.</p>
-        <Link className={styles.link} href="/">
-          Go to the home page
-        </Link>
+      <main className={styles.column}>
+        <div className={styles.opening}>
+          <h1 className={styles.title}>Page not found</h1>
+          <p className={styles.lead}>The address may be wrong, or the page has moved.</p>
+          <Link className={styles.link} href="/">
+            Go to the home page
+          </Link>
+        </div>
       </main>
       <SiteFooter />
-    </div>
+    </>
   )
 }

@@ -1,7 +1,26 @@
-.page {
+.column {
+  position: relative;
   max-width: var(--width);
   margin: 0 auto;
   padding: 0 var(--margin);
+}
+
+/* Clips the scene below, but lets its surface line rise over the header's edge. */
+.water {
+  position: relative;
+  overflow: clip;
+  overflow-clip-margin: 10px;
+}
+
+.sections {
+  padding-top: clamp(88px, 11vw, 168px);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 26px;
 }
 
 .opening {
