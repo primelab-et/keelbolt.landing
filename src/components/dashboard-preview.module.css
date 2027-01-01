@@ -1,0 +1,320 @@
+.preview {
+  --side: clamp(16px, 2.2vw, 32px);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: var(--corner-panel);
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.45;
+  scroll-margin-top: 24px;
+}
+
+.board {
+  flex: 999 1 640px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 28px;
+  padding: clamp(24px, 2.6vw, 38px) var(--side) 26px;
+}
+
+.title {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1;
+  letter-spacing: -0.005em;
+}
+
+.totals {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  table-layout: fixed;
+  text-align: left;
+}
+
+.table th {
+  padding: 0;
+  font-weight: 400;
+}
+
+.table td {
+  padding: 0;
+}
+
+.table thead th {
+  padding-bottom: 8px;
+  color: var(--muted);
+}
+
+.table thead th:first-child {
+  width: 36%;
+  padding-left: var(--side);
+}
+
+.table .count,
+.table .people {
+  width: 11%;
+  padding-right: 16px;
+  text-align: right;
+}
+
+.table tbody .count,
+.table tbody .people {
+  font: 400 14px / 1.9 var(--font-code);
+}
+
+.table .people {
+  color: var(--muted);
+}
+
+.table tbody th,
+.table tbody td {
+  border-top: 1px solid var(--line);
+}
+
+.table .all th,
+.table .all td {
+  border-top-color: var(--ink);
+  vertical-align: top;
+}
+
+.table .all th {
+  padding: 16px 12px 0 var(--side);
+}
+
+.table .all .count,
+.table .all .people {
+  padding-top: 14px;
+}
+
+.selected {
+  background: var(--panel);
+}
+
+.hours {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  font: 400 12px / 1.45 var(--font-code);
+}
+
+.name {
+  display: block;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.hint,
+.status {
+  display: block;
+  color: var(--muted);
+}
+
+.hint {
+  max-width: 24ch;
+}
+
+.deepChart {
+  position: relative;
+  height: 196px;
+}
+
+.rowChart {
+  position: relative;
+  height: 76px;
+}
+
+/* The release, drawn through every chart at 14:00, which is 18 of 24 hours. */
+.deepChart::after,
+.rowChart::after {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 75%;
+  width: 1px;
+  margin-left: -2px;
+  background: var(--ink);
+}
+
+/* 30 errors at 176 / 79 px each. */
+.usual {
+  position: absolute;
+  top: 66.8px;
+  left: 0;
+  right: 0;
+  padding-top: 6px;
+  border-top: 1px dashed var(--muted);
+  color: var(--muted);
+  font-size: 13px;
+  pointer-events: none;
+}
+
+.release {
+  position: absolute;
+  right: 25%;
+  bottom: 10px;
+  padding-right: 12px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.pick {
+  width: 100%;
+  min-height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px 8px var(--side);
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* The preview clips its edges, so the outline sits inside the row. */
+.pick:focus-visible {
+  outline-offset: -4px;
+}
+
+.rest {
+  margin-top: auto;
+  padding: 17px var(--side);
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+}
+
+.panel {
+  flex: 1 1 320px;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  padding: clamp(24px, 2.6vw, 38px) var(--side) 32px;
+  background: var(--panel);
+}
+
+.panelStatus {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--muted);
+}
+
+.panelTitle {
+  margin: 0 0 12px;
+  font: 600 38px / 1 var(--font-headline);
+  overflow-wrap: anywhere;
+}
+
+.story {
+  font-size: 15px;
+  text-wrap: pretty;
+}
+
+.label {
+  margin: 0 0 8px;
+  color: var(--muted);
+  font: inherit;
+}
+
+.trace,
+.removed {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 400 14px / 1.9 var(--font-code);
+}
+
+.trace li + li {
+  color: var(--muted);
+}
+
+.removed li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cardBar,
+.phoneBar {
+  flex: 1;
+  height: 10px;
+  background: var(--bar);
+}
+.cardBar {
+  max-width: 150px;
+}
+.phoneBar {
+  max-width: 110px;
+}
+
+.owner {
+  font-size: 16px;
+}
+
+/* Each row becomes a small stack: name and count on top, chart below. */
+@media (max-width: 720px) {
+  .table,
+  .table thead,
+  .table tbody {
+    display: block;
+  }
+
+  .table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    border-top: 1px solid var(--line);
+  }
+
+  .table thead tr {
+    border-top: 0;
+  }
+
+  .table .all {
+    border-top-color: var(--ink);
+  }
+
+  .table thead th:first-child,
+  .table .people,
+  .table thead .count {
+    display: none;
+  }
+
+  .table tbody th,
+  .table tbody td {
+    border-top: 0;
+  }
+
+  .table .all th {
+    padding-bottom: 14px;
+  }
+
+  .table .chartCell {
+    grid-column: 1 / -1;
+    order: 3;
+    padding-right: var(--side);
+    padding-left: var(--side);
+  }
+
+  .table .count {
+    width: auto;
+  }
+
+  .table tbody tr:not(.all) .count {
+    align-self: center;
+  }
+}
