@@ -1,10 +1,13 @@
 .header {
+  max-width: var(--width);
   min-height: 76px;
+  margin: 0 auto;
+  padding: 0 var(--margin);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0 28px;
+  gap: 0 12px;
   font-size: 15px;
 }
 
@@ -12,4 +15,26 @@
   display: block;
   height: 30px;
   width: auto;
+}
+
+.home,
+.nav a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 26px;
+}
+
+@media (max-width: 720px) {
+  .nav {
+    column-gap: 14px;
+  }
 }

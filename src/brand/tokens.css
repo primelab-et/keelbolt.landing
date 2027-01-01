@@ -17,6 +17,19 @@
   --warn: light-dark(#8a5a00, #f2b94b);
   --ok: light-dark(#1b6b70, #7cc7c9);
 
+  /* The water scene, guideline page 18. Used once, at the top of the page. */
+  --water-1: light-dark(#9fc3cb, #3f6e78);
+  --water-2: light-dark(#c3dadf, #1e3e47);
+  --water-3: light-dark(#e0ebed, #0b171b);
+  --hull-1: light-dark(#0b1a1e, #020506);
+  --hull-2: light-dark(#1c363d, #071013);
+  --hull-3: light-dark(#7fa0a8, #27454d);
+  --light-ray: light-dark(#ffffffbf, #ffffff57);
+  --light-surface: light-dark(#fffffff2, #ffffff99);
+  --light-rim-1: #ffffff8c;
+  --light-rim-2: #ffffff14;
+  --light-none: #ffffff00;
+
   --corner: 4px;
   --corner-panel: 6px;
   --touch: 44px;

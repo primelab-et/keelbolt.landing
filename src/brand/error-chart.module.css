@@ -1,0 +1,17 @@
+.chart {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 24 hours, 3 px apart. */
+.calm,
+.over {
+  width: calc(100% / 24 - 3px);
+}
+.calm {
+  fill: var(--bar);
+}
+.over {
+  fill: var(--hot);
+}

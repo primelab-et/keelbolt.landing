@@ -1,0 +1,15 @@
+.mark {
+  flex: 0 0 auto;
+}
+.new {
+  color: var(--hot);
+}
+.back {
+  color: var(--warn);
+}
+.open {
+  color: var(--muted);
+}
+.fixed {
+  color: var(--ok);
+}
