@@ -1,0 +1,36 @@
+.page {
+  max-width: var(--width);
+  margin: 0 auto;
+  padding: 0 var(--margin);
+}
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(28px, 3vw, 44px);
+  padding: clamp(96px, 10vw, 150px) 0 clamp(64px, 8vw, 120px);
+}
+
+.headline {
+  font-size: clamp(112px, 20vw, 288px);
+  line-height: 0.9;
+  letter-spacing: -0.012em;
+}
+
+.lead {
+  max-width: 44ch;
+  font-size: clamp(17px, 1.4vw, 20px);
+  text-wrap: pretty;
+}
+
+.title {
+  font-size: clamp(38px, 4.2vw, 62px);
+  line-height: 1;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}

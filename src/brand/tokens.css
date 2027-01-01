@@ -1,0 +1,33 @@
+/* Every color, corner and layout size, for both themes. Source: brand guideline 1.1, pages 12 and 21.
+   Components use these names and never a hex value. */
+:root {
+  color-scheme: light dark;
+
+  --bg: light-dark(#f3f7f7, #070c0e);
+  --panel: light-dark(#e4eced, #0e1619);
+  --ink: light-dark(#0b1a1e, #eef4f4);
+  --muted: light-dark(#4b6167, #93a5a9);
+  --line: light-dark(#cdd9db, #1c282c);
+  --bar: light-dark(#8ba4aa, #3a4d53);
+  --btn: light-dark(#0b1a1e, #dce9ea);
+  --on-btn: light-dark(#ffffff, #0b1a1e);
+
+  /* Status only. Never decoration, buttons or the logo. */
+  --hot: light-dark(#d3122a, #ff4a5c);
+  --warn: light-dark(#8a5a00, #f2b94b);
+  --ok: light-dark(#1b6b70, #7cc7c9);
+
+  --corner: 4px;
+  --corner-panel: 6px;
+  --touch: 44px;
+  --margin: clamp(18px, 3.4vw, 48px);
+  --width: 1280px;
+}
+
+/* A visitor's own choice wins over the device setting. */
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

@@ -1,0 +1,29 @@
+.button {
+  min-height: var(--touch);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.toLight {
+  display: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .toDark {
+    display: none;
+  }
+  :root:not([data-theme='light']) .toLight {
+    display: inline;
+  }
+}
+
+:root[data-theme='dark'] .toDark {
+  display: none;
+}
+:root[data-theme='dark'] .toLight {
+  display: inline;
+}
