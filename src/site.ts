@@ -1,6 +1,6 @@
 /* Every outside address and shared fact lives here, so a move is a one-line change. */
 /* The main project's repository. It does not exist yet, so these links work only after it is published. */
-const core = 'https://github.com/primelab-et/keelbolt-core'
+const core = 'https://github.com/primelab-et/keelbolt.core'
 
 export const site = {
   name: 'Keelbolt',

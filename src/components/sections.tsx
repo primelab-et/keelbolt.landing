@@ -86,7 +86,7 @@ export function Statuses() {
 }
 
 const install = `git clone ${site.links.github}
-cd keelbolt-core
+cd keelbolt.core
 docker compose up`
 
 const connect = `Sentry.init({
